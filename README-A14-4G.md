@@ -1,5 +1,7 @@
 # A12s Porting Guide — Galaxy A14 4G as Base ROM
 
+> **PT-BR:** [README-A14-4G.pt-BR.md](README-A14-4G.pt-BR.md)
+
 Variant of the [main guide](README.md) that uses the **Galaxy A14 4G (SM-A145x)** ROM as the
 target/base instead of the S23FE. Same method (Step 1 imports → Step 2 smali → Step 3 repack),
 only the donor changes.
@@ -36,8 +38,16 @@ only the donor changes.
 
 Check after extracting: `system/build.prop` → `ro.build.version.release` /
 `ro.build.version.oneui`. Then pull the matching **VNDK libs** from the
-[`vndks` release tag](https://github.com/Dai-doz/A127X-repository/releases/tag/vndks)
-(`grep ro.vndk.version vendor/build.prop` — Android 13 firmware = `33.0`).
+[`vndks` release](https://github.com/Dai-doz/A127X-repository/releases/tag/vndks)
+(`grep ro.vndk.version vendor/build.prop`):
+
+| Firmware | Asset |
+|---|---|
+| Android 13 | `Android-13_SDK-33.zip` |
+| Android 14 | `Android-14_SDK-34.zip` |
+| Android 15 | `Android-15_SDK-35.zip` |
+| Android 16 | `Android-16_SDK-36.0.zip` / `Android-16_SDK-36.1.zip` |
+| Android 17 | `Android-17_SDK-37.0.zip` |
 
 ## Step 1 — Extract both firmwares
 
@@ -92,8 +102,12 @@ lpunpack super.img out_a14/
 ## Step 3 — smali patches
 
 Same as the main guide: apktool-decompile `services.jar` / `ssrm.jar` **from the A14 base**,
-apply the smali changes of the branch chosen in Step 0
-(the `patches.txt` referenced by the main README still needs to be added to the repo).
+apply the smali changes of the branch chosen in Step 0.
+
+> **Note:** `patches.txt` is referenced by the main README but was **never published** — no
+> branch of this repo (or its upstream `Vought-Project/SM-A127X`) contains any `.jar`/`.txt`,
+> and the only release (`vndks`) holds VNDK zips. Get it from the original author, or produce
+> your own diff from a patched `services.jar`.
 
 ## Step 4 — Repack & flash
 
