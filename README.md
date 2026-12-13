@@ -16,6 +16,8 @@ Kernel:[here](https://github.com/ProjectDozG/android_kernel_samsung_a12s)
 
 Vndks:[here](https://github.com/Dai-doz/A127X-repository/releases/tag/vndks)
 
+A14 4G base guide:[here](README-A14-4G.md)
+
 ## Features:
 - Custom vendor with upstream r49p1 blobs
 - Patched `services.jar` with:
@@ -33,7 +35,7 @@ Vndks:[here](https://github.com/Dai-doz/A127X-repository/releases/tag/vndks)
 
 ## Step 1 
 
-- Extract Downloaded A12s firmware and Target [S23FE] firmware
+- Extract Downloaded A12s firmware and Target [S23FE] firmware (or the **Galaxy A14 4G** as base — see [README-A14-4G.md](README-A14-4G.md))
 
 - Extract img use QCRB / CRB / MIO Kitchen
 
